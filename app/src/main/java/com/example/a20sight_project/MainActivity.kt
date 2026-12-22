@@ -1,47 +1,137 @@
 package com.example.a20sight_project
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
+import com.example.a20sight_project.data.AppPreferences
+import com.example.a20sight_project.data.TimerSettings
+import com.example.a20sight_project.service.ScreenTimeService
+import com.example.a20sight_project.service.TimerStateHolder
+import com.example.a20sight_project.ui.MainScreen
 import com.example.a20sight_project.ui.theme._20Sight_ProjectTheme
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var prefs: AppPreferences
+
+    private var settingsState by mutableStateOf(TimerSettings())
+    private var hasOverlayPermission by mutableStateOf(false)
+    private var hasNotificationPermission by mutableStateOf(true)
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {
+        refreshPermissions()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        prefs = AppPreferences(this)
+        settingsState = prefs.loadSettings()
+        if (!TimerStateHolder.state.value.isServiceRunning) {
+            TimerStateHolder.updateIdle(settingsState.workDurationSeconds)
+        }
+        refreshPermissions()
+
         setContent {
+            val snapshot by TimerStateHolder.state.collectAsState()
             _20Sight_ProjectTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                MainScreen(
+                    snapshot = snapshot,
+                    settings = settingsState,
+                    hasOverlayPermission = hasOverlayPermission,
+                    hasNotificationPermission = hasNotificationPermission,
+                    onRequestOverlayPermission = ::openOverlayPermissionSettings,
+                    onRequestNotificationPermission = ::requestNotificationPermission,
+                    onStartService = ::startTrackingService,
+                    onStopService = {
+                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_STOP)
+                    },
+                    onTogglePauseResume = {
+                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_PAUSE_RESUME)
+                    },
+                    onResetTimer = {
+                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_RESET)
+                    },
+                    onTriggerBreakTest = {
+                        if (Settings.canDrawOverlays(this)) {
+                            ScreenTimeService.sendAction(
+                                this,
+                                ScreenTimeService.ACTION_TRIGGER_BREAK
+                            )
+                        } else {
+                            openOverlayPermissionSettings()
+                        }
+                    },
+                    onUpdateSettings = ::updateSettings
+                )
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    override fun onResume() {
+        super.onResume()
+        refreshPermissions()
+        settingsState = prefs.loadSettings()
+    }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    _20Sight_ProjectTheme {
-        Greeting("Android")
+    private fun refreshPermissions() {
+        hasOverlayPermission = Settings.canDrawOverlays(this)
+        hasNotificationPermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
+    }
+
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            hasNotificationPermission = true
+        }
+    }
+
+    private fun openOverlayPermissionSettings() {
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:$packageName")
+        )
+        runCatching { startActivity(intent) }
+    }
+
+    private fun startTrackingService() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_START)
+    }
+
+    private fun updateSettings(newSettings: TimerSettings) {
+        prefs.saveSettings(newSettings)
+        settingsState = newSettings
+        if (TimerStateHolder.state.value.isServiceRunning) {
+            ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_RELOAD_SETTINGS)
+        } else {
+            TimerStateHolder.updateIdle(newSettings.workDurationSeconds)
+        }
     }
 }

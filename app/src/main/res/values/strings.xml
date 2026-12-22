@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">20Sight_Project</string>
+    <string name="app_name">20Sight</string>
+    <string name="notification_channel_name">Timer Layar Aktif 20Sight</string>
+    <string name="notification_channel_desc">Menampilkan hitung mundur aturan 20-20-20 secara langsung saat layar menyala.</string>
+    <string name="notification_alert_channel_name">Pengingat Istirahat Mata</string>
+    <string name="notification_alert_channel_desc">Notifikasi darurat jika izin overlay belum diaktifkan saat waktunya istirahat mata.</string>
 </resources>
