@@ -18,7 +18,9 @@ data class TimerSettings(
     val resetOnLongScreenOff: Boolean = true,
     val strictMode: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val language: String = "en"
+    val language: String = "en",
+    val notificationsEnabled: Boolean = true,
+    val overlayEnabled: Boolean = true
 ) {
     companion object {
         const val DEFAULT_WORK_SECONDS = 20 * 60 // 20 menit
@@ -45,7 +47,9 @@ class AppPreferences(context: Context) {
             resetOnLongScreenOff = prefs.getBoolean(KEY_RESET_ON_SCREEN_OFF, true),
             strictMode = prefs.getBoolean(KEY_STRICT_MODE, false),
             themeMode = ThemeMode.valueOf(prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name),
-            language = prefs.getString(KEY_LANGUAGE, "en") ?: "en"
+            language = prefs.getString(KEY_LANGUAGE, "en") ?: "en",
+            notificationsEnabled = prefs.getBoolean(KEY_NOTIFICATIONS_ENABLED, true),
+            overlayEnabled = prefs.getBoolean(KEY_OVERLAY_ENABLED, true)
         )
     }
 
@@ -71,7 +75,9 @@ class AppPreferences(context: Context) {
             .putBoolean(KEY_STRICT_MODE, settings.strictMode)
             .putString(KEY_THEME_MODE, settings.themeMode.name)
             .putString(KEY_LANGUAGE, settings.language)
-            .apply()
+            .putBoolean(KEY_NOTIFICATIONS_ENABLED, settings.notificationsEnabled)
+            .putBoolean(KEY_OVERLAY_ENABLED, settings.overlayEnabled)
+            .commit()
     }
 
     fun isServiceEnabled(): Boolean = prefs.getBoolean(KEY_SERVICE_ENABLED, false)
@@ -139,5 +145,7 @@ class AppPreferences(context: Context) {
         private const val KEY_STRICT_MODE = "strict_mode"
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_LANGUAGE = "app_language"
+        private const val KEY_NOTIFICATIONS_ENABLED = "notifications_enabled"
+        private const val KEY_OVERLAY_ENABLED = "overlay_enabled"
     }
 }

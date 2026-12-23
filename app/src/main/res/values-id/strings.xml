@@ -16,6 +16,9 @@
     <string name="rule_20s">20d</string>
     <string name="rule_20s_desc">Istirahat mata</string>
     <string name="protect_my_eyes">Lindungi Mata Saya</string>
+    <string name="preferences_setup">Pengaturan Preferensi</string>
+    <string name="preferences_setup_desc">Pilih bahasa dan tema favorit Anda sebelum memulai.</string>
+    <string name="next">Lanjut</string>
 
     <string name="dashboard">Dasbor</string>
     <string name="settings">Pengaturan</string>
@@ -29,7 +32,7 @@
 
     <string name="reminders_and_focus">Pengingat &amp; Fokus</string>
     <string name="push_notifications">Notifikasi Push</string>
-    <string name="screen_overlay">Tampilan Bertumpuk (Wajib untuk Istirahat)</string>
+    <string name="screen_overlay">Tampilan Bertumpuk</string>
     <string name="strict_mode">Mode Ketat</string>
     <string name="strict_mode_desc">Membuat layar istirahat lebih sulit untuk dilewati.</string>
     <string name="custom_intervals">Interval Kustom</string>
@@ -46,6 +49,12 @@
     <string name="language">Bahasa</string>
     <string name="english">Inggris</string>
     <string name="indonesian">Indonesia</string>
+    <string name="active">Aktif</string>
+    <string name="grant_permission">Izinkan</string>
+    <string name="permission_dialog_title">Izin Akses Dibutuhkan</string>
+    <string name="permission_dialog_desc">Untuk memandu istirahat mata secara efektif, 20Sight membutuhkan izin berikut:</string>
+    <string name="skip_for_now">Lewati dulu</string>
+    <string name="done">Selesai</string>
 
     <string name="statistics_and_insights">Statistik &amp; Wawasan</string>
     <string name="total_eye_rest_time">Total waktu istirahat mata</string>

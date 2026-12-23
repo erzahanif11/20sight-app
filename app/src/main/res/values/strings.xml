@@ -15,6 +15,9 @@
     <string name="rule_20s">20s</string>
     <string name="rule_20s_desc">Eye rest</string>
     <string name="protect_my_eyes">Protect My Eyes</string>
+    <string name="preferences_setup">Preferences Setup</string>
+    <string name="preferences_setup_desc">Choose your preferred language and theme before starting.</string>
+    <string name="next">Next</string>
 
     <string name="dashboard">Dashboard</string>
     <string name="settings">Settings</string>
@@ -28,7 +31,7 @@
 
     <string name="reminders_and_focus">Reminders &amp; Focus</string>
     <string name="push_notifications">Push Notifications</string>
-    <string name="screen_overlay">Screen Overlay (Required for Break)</string>
+    <string name="screen_overlay">Screen Overlay</string>
     <string name="strict_mode">Strict Mode</string>
     <string name="strict_mode_desc">Makes the break screen harder to bypass.</string>
     <string name="custom_intervals">Custom Intervals</string>
@@ -45,6 +48,12 @@
     <string name="language">Language</string>
     <string name="english">English</string>
     <string name="indonesian">Indonesian</string>
+    <string name="active">Active</string>
+    <string name="grant_permission">Grant</string>
+    <string name="permission_dialog_title">Required Permissions</string>
+    <string name="permission_dialog_desc">To guide your eye breaks effectively, 20Sight works best with these permissions:</string>
+    <string name="skip_for_now">Skip for now</string>
+    <string name="done">Done</string>
 
     <string name="statistics_and_insights">Statistics &amp; Insights</string>
     <string name="total_eye_rest_time">Total eye rest time</string>

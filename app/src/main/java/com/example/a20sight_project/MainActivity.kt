@@ -1,8 +1,10 @@
 package com.example.a20sight_project
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -22,8 +24,9 @@ import com.example.a20sight_project.service.ScreenTimeService
 import com.example.a20sight_project.service.TimerStateHolder
 import com.example.a20sight_project.ui.AppNavigation
 import com.example.a20sight_project.ui.theme._20Sight_ProjectTheme
+import java.util.Locale
 
-class MainActivity : androidx.appcompat.app.AppCompatActivity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var prefs: AppPreferences
 
@@ -35,6 +38,21 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) {
         refreshPermissions()
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        val prefs = AppPreferences(newBase)
+        val lang = prefs.loadSettings().language
+        val locale = if (lang == "id" || lang == "in") Locale("in", "ID") else Locale("en", "US")
+        Locale.setDefault(locale)
+        val config = Configuration(newBase.resources.configuration)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            config.setLocales(android.os.LocaleList(locale))
+        } else {
+            config.setLocale(locale)
+        }
+        val context = newBase.createConfigurationContext(config)
+        super.attachBaseContext(context)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,57 +68,82 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
 
         setContent {
             val snapshot by TimerStateHolder.state.collectAsState()
-            
+
             // Recompute stats when UI redraws
             val weeklyData = androidx.compose.runtime.remember { prefs.getWeeklyStatistics() }
             val weeklyLabels = androidx.compose.runtime.remember { prefs.getWeeklyDaysLabels() }
             val breaksThisWeek = androidx.compose.runtime.remember { weeklyData.sum() }
             val totalRestTimeMinutes = androidx.compose.runtime.remember { (breaksThisWeek * settingsState.breakDurationSeconds) / 60 }
-            val dateRangeLabel = androidx.compose.runtime.remember { 
-                if (weeklyLabels.isNotEmpty()) "${weeklyLabels.first()} - ${weeklyLabels.last()}" else "" 
+            val dateRangeLabel = androidx.compose.runtime.remember {
+                if (weeklyLabels.isNotEmpty()) "${weeklyLabels.first()} - ${weeklyLabels.last()}" else ""
             }
-            
+
             val isDarkTheme = when (settingsState.themeMode) {
                 com.example.a20sight_project.data.ThemeMode.LIGHT -> false
                 com.example.a20sight_project.data.ThemeMode.DARK -> true
                 com.example.a20sight_project.data.ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
             }
 
-            _20Sight_ProjectTheme(darkTheme = isDarkTheme) {
-                AppNavigation(
-                    snapshot = snapshot,
-                    settings = settingsState,
-                    hasOverlayPermission = hasOverlayPermission,
-                    hasNotificationPermission = hasNotificationPermission,
-                    onRequestOverlayPermission = ::openOverlayPermissionSettings,
-                    onRequestNotificationPermission = ::requestNotificationPermission,
-                    onStartService = ::startTrackingService,
-                    onStopService = {
-                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_STOP)
-                    },
-                    onTogglePauseResume = {
-                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_PAUSE_RESUME)
-                    },
-                    onResetTimer = {
-                        ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_RESET)
-                    },
-                    onTriggerBreakTest = {
-                        if (Settings.canDrawOverlays(this)) {
-                            ScreenTimeService.sendAction(
-                                this,
-                                ScreenTimeService.ACTION_TRIGGER_BREAK
-                            )
-                        } else {
-                            openOverlayPermissionSettings()
-                        }
-                    },
-                    onUpdateSettings = ::updateSettings,
-                    totalRestTimeMinutes = totalRestTimeMinutes,
-                    breaksThisWeek = breaksThisWeek,
-                    weeklyData = weeklyData,
-                    weeklyLabels = weeklyLabels,
-                    dateRangeLabel = dateRangeLabel
-                )
+            val currentContext = androidx.compose.ui.platform.LocalContext.current
+            val currentConfig = androidx.compose.ui.platform.LocalConfiguration.current
+            
+            val (localizedContext, localizedConfig) = androidx.compose.runtime.remember(settingsState.language) {
+                val lang = settingsState.language
+                val locale = if (lang == "id" || lang == "in") Locale("in", "ID") else Locale("en", "US")
+                Locale.setDefault(locale)
+                val config = Configuration(currentConfig).apply {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        setLocales(android.os.LocaleList(locale))
+                    } else {
+                        setLocale(locale)
+                    }
+                }
+                @Suppress("DEPRECATION")
+                currentContext.resources.updateConfiguration(config, currentContext.resources.displayMetrics)
+                Pair(currentContext.createConfigurationContext(config), config)
+            }
+
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalContext provides localizedContext,
+                androidx.compose.ui.platform.LocalConfiguration provides localizedConfig
+            ) {
+                _20Sight_ProjectTheme(darkTheme = isDarkTheme) {
+                    AppNavigation(
+                        snapshot = snapshot,
+                        settings = settingsState,
+                        hasOverlayPermission = hasOverlayPermission,
+                        hasNotificationPermission = hasNotificationPermission,
+                        onRequestOverlayPermission = ::openOverlayPermissionSettings,
+                        onRequestNotificationPermission = ::requestNotificationPermission,
+                        onStartService = ::startTrackingService,
+                        onStopService = {
+                            ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_STOP)
+                        },
+                        onTogglePauseResume = {
+                            ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_PAUSE_RESUME)
+                        },
+                        onResetTimer = {
+                            ScreenTimeService.sendAction(this, ScreenTimeService.ACTION_RESET)
+                        },
+                        onTriggerBreakTest = {
+                            if (Settings.canDrawOverlays(this)) {
+                                ScreenTimeService.sendAction(
+                                    this,
+                                    ScreenTimeService.ACTION_TRIGGER_BREAK
+                                )
+                            } else {
+                                openOverlayPermissionSettings()
+                            }
+                        },
+                        onUpdateSettings = ::updateSettings,
+                        totalRestTimeMinutes = totalRestTimeMinutes,
+                        breaksThisWeek = breaksThisWeek,
+                        weeklyData = weeklyData,
+                        weeklyLabels = weeklyLabels,
+                        dateRangeLabel = dateRangeLabel,
+                        onLanguageChanged = {}
+                    )
+                }
             }
         }
     }

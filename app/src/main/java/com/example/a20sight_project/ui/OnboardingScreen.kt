@@ -25,11 +25,16 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnboardingScreen(
     settings: TimerSettings,
+    hasOverlayPermission: Boolean,
+    hasNotificationPermission: Boolean,
+    onRequestOverlayPermission: () -> Unit,
+    onRequestNotificationPermission: () -> Unit,
     onUpdateSettings: (TimerSettings) -> Unit,
     onGetStartedClick: () -> Unit
 ) {
     val pagerState = rememberPagerState(pageCount = { 2 })
     val coroutineScope = rememberCoroutineScope()
+    var showPermissionDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -90,11 +95,11 @@ fun OnboardingScreen(
                         containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
-                    Text(text = "Next", style = MaterialTheme.typography.labelLarge)
+                    Text(text = stringResource(R.string.next), style = MaterialTheme.typography.labelLarge)
                 }
             } else {
                 Button(
-                    onClick = onGetStartedClick,
+                    onClick = { showPermissionDialog = true },
                     modifier = Modifier.fillMaxWidth(0.7f),
                     shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
@@ -111,6 +116,117 @@ fun OnboardingScreen(
                     )
                 }
             }
+        }
+
+        // Permission Dialog
+        if (showPermissionDialog) {
+            AlertDialog(
+                onDismissRequest = { showPermissionDialog = false },
+                title = {
+                    Text(
+                        text = stringResource(R.string.permission_dialog_title),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                    )
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Text(
+                            text = stringResource(R.string.permission_dialog_desc),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        // Point 1: Notifications
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.push_notifications),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            if (hasNotificationPermission) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.active),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            } else {
+                                Button(
+                                    onClick = onRequestNotificationPermission,
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                                ) {
+                                    Text(stringResource(R.string.grant_permission), fontSize = 12.sp)
+                                }
+                            }
+                        }
+
+                        // Point 2: Screen Overlay
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.screen_overlay),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            if (hasOverlayPermission) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.active),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            } else {
+                                Button(
+                                    onClick = onRequestOverlayPermission,
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                                ) {
+                                    Text(stringResource(R.string.grant_permission), fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    val bothGranted = hasNotificationPermission && hasOverlayPermission
+                    Button(
+                        enabled = bothGranted,
+                        onClick = {
+                            showPermissionDialog = false
+                            onGetStartedClick()
+                        }
+                    ) {
+                        Text(stringResource(R.string.done))
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            showPermissionDialog = false
+                            onGetStartedClick()
+                        }
+                    ) {
+                        Text(stringResource(R.string.skip_for_now))
+                    }
+                }
+            )
         }
     }
 }
@@ -202,7 +318,7 @@ fun OnboardingPageTwo(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Preferences Setup",
+            text = stringResource(R.string.preferences_setup),
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
@@ -211,7 +327,7 @@ fun OnboardingPageTwo(
         Spacer(modifier = Modifier.height(8.dp))
         
         Text(
-            text = "Choose your preferred language and theme before starting.",
+            text = stringResource(R.string.preferences_setup_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center

@@ -2,6 +2,7 @@ package com.example.a20sight_project.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -77,18 +78,38 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
 
+                    // Push Notifications Permission Status / Grant
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(stringResource(R.string.push_notifications), style = MaterialTheme.typography.bodyLarge)
-                        Switch(
-                            checked = hasNotificationPermission,
-                            onCheckedChange = { if (it) onRequestNotificationPermission() }
-                        )
+                        if (hasNotificationPermission) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = RoundedCornerShape(16.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.active),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
+                        } else {
+                            Button(
+                                onClick = onRequestNotificationPermission,
+                                shape = RoundedCornerShape(16.dp)
+                            ) {
+                                Text(stringResource(R.string.grant_permission))
+                            }
+                        }
                     }
 
+                    // Screen Overlay Permission Status / Grant
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -97,10 +118,26 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(stringResource(R.string.screen_overlay), style = MaterialTheme.typography.bodyLarge)
-                        Switch(
-                            checked = hasOverlayPermission,
-                            onCheckedChange = { if (it) onRequestOverlayPermission() }
-                        )
+                        if (hasOverlayPermission) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = RoundedCornerShape(16.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.active),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
+                        } else {
+                            Button(
+                                onClick = onRequestOverlayPermission,
+                                shape = RoundedCornerShape(16.dp)
+                            ) {
+                                Text(stringResource(R.string.grant_permission))
+                            }
+                        }
                     }
 
                     Divider(modifier = Modifier.padding(vertical = 8.dp))

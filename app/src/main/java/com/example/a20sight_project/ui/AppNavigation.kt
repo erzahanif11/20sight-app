@@ -25,7 +25,8 @@ fun AppNavigation(
     breaksThisWeek: Int,
     weeklyData: List<Int>,
     weeklyLabels: List<String>,
-    dateRangeLabel: String
+    dateRangeLabel: String,
+    onLanguageChanged: () -> Unit
 ) {
     val navController = rememberNavController()
 
@@ -33,7 +34,17 @@ fun AppNavigation(
         composable("onboarding") {
             OnboardingScreen(
                 settings = settings,
-                onUpdateSettings = onUpdateSettings,
+                hasOverlayPermission = hasOverlayPermission,
+                hasNotificationPermission = hasNotificationPermission,
+                onRequestOverlayPermission = onRequestOverlayPermission,
+                onRequestNotificationPermission = onRequestNotificationPermission,
+                onUpdateSettings = { newSettings ->
+                    val langChanged = newSettings.language != settings.language
+                    onUpdateSettings(newSettings)
+                    if (langChanged) {
+                        onLanguageChanged()
+                    }
+                },
                 onGetStartedClick = {
                     navController.navigate("dashboard") {
                         popUpTo("onboarding") { inclusive = true }
@@ -82,7 +93,13 @@ fun AppNavigation(
                 hasNotificationPermission = hasNotificationPermission,
                 onRequestOverlayPermission = onRequestOverlayPermission,
                 onRequestNotificationPermission = onRequestNotificationPermission,
-                onUpdateSettings = onUpdateSettings,
+                onUpdateSettings = { newSettings ->
+                    val langChanged = newSettings.language != settings.language
+                    onUpdateSettings(newSettings)
+                    if (langChanged) {
+                        onLanguageChanged()
+                    }
+                },
                 onBackClick = { navController.popBackStack() },
                 onStopService = onStopService,
                 onTriggerBreakTest = onTriggerBreakTest

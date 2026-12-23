@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">20Sight</string>
+    <string name="notification_channel_name">Timer Layar Aktif 20Sight</string>
+    <string name="notification_channel_desc">Menampilkan hitung mundur aturan 20-20-20 secara langsung saat layar menyala.</string>
+    <string name="notification_alert_channel_name">Pengingat Istirahat Mata</string>
+    <string name="notification_alert_channel_desc">Notifikasi darurat jika izin overlay belum diaktifkan saat waktunya istirahat mata.</string>
+
+    <string name="illustration_placeholder">Tempat Ilustrasi</string>
+    <string name="onboarding_title">Beri ruang untuk mata bernapas</string>
+    <string name="onboarding_desc">20Sight secara lembut memandu kebiasaan layar Anda dengan aturan 20-20-20 agar mata lelah tetap rileks sepanjang hari.</string>
+    <string name="rule_20m">20m</string>
+    <string name="rule_20m_desc">Fokus layar</string>
+    <string name="rule_20ft">20kaki</string>
+    <string name="rule_20ft_desc">Lihat jauh</string>
+    <string name="rule_20s">20d</string>
+    <string name="rule_20s_desc">Istirahat mata</string>
+    <string name="protect_my_eyes">Lindungi Mata Saya</string>
+    <string name="preferences_setup">Pengaturan Preferensi</string>
+    <string name="preferences_setup_desc">Pilih bahasa dan tema favorit Anda sebelum memulai.</string>
+    <string name="next">Lanjut</string>
+
+    <string name="dashboard">Dasbor</string>
+    <string name="settings">Pengaturan</string>
+    <string name="time_until_break">Waktu hingga istirahat</string>
+    <string name="reset">Ulangi</string>
+    <string name="pause">Jeda</string>
+    <string name="start">Mulai</string>
+    <string name="daily_progress">Kemajuan Harian</string>
+    <string name="breaks_taken_today">Istirahat diambil hari ini</string>
+    <string name="stats">Statistik</string>
+
+    <string name="reminders_and_focus">Pengingat &amp; Fokus</string>
+    <string name="push_notifications">Notifikasi Push</string>
+    <string name="screen_overlay">Tampilan Bertumpuk</string>
+    <string name="strict_mode">Mode Ketat</string>
+    <string name="strict_mode_desc">Membuat layar istirahat lebih sulit untuk dilewati.</string>
+    <string name="custom_intervals">Interval Kustom</string>
+    <string name="custom_intervals_desc">Sesuaikan untuk rutinitas 20-20-20 atau 30-30.</string>
+    <string name="work_mins">Kerja (menit)</string>
+    <string name="break_secs">Istirahat (detik)</string>
+    <string name="debug_actions">Aksi Debug</string>
+    <string name="test_break_now">Uji Layar Istirahat Sekarang</string>
+    <string name="stop_service">Hentikan Layanan Latar Belakang</string>
+    <string name="theme">Tema</string>
+    <string name="light">Terang</string>
+    <string name="dark">Gelap</string>
+    <string name="system">Sistem</string>
+    <string name="language">Bahasa</string>
+    <string name="english">Inggris</string>
+    <string name="indonesian">Indonesia</string>
+    <string name="active">Aktif</string>
+    <string name="grant_permission">Izinkan</string>
+    <string name="permission_dialog_title">Izin Akses Dibutuhkan</string>
+    <string name="permission_dialog_desc">Untuk memandu istirahat mata secara efektif, 20Sight membutuhkan izin berikut:</string>
+    <string name="skip_for_now">Lewati dulu</string>
+    <string name="done">Selesai</string>
+
+    <string name="statistics_and_insights">Statistik &amp; Wawasan</string>
+    <string name="total_eye_rest_time">Total waktu istirahat mata</string>
+    <string name="breaks_this_week">Istirahat minggu ini</string>
+    <string name="current_streak">Rekor saat ini</string>
+    <string name="weekly_consistency">Konsistensi mingguan</string>
+    <string name="daily_goal">Target harian: 12 istirahat mata</string>
+</resources>
