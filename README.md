@@ -1,4 +1,8 @@
-# 👀20Sight - Eye Care & Screen Time Companion
+<p align="center">
+  <img src="app/src/main/ic_launcher-playstore.png" width="128" height="128" alt="20Sight App Icon" />
+</p>
+
+<h1 align="center">20Sight</h1>
 
 <p align="center">
   <b>Give your eyes room to breathe with the 20-20-20 rule.</b>
