@@ -26,6 +26,7 @@
     <string name="reset">Ulangi</string>
     <string name="pause">Jeda</string>
     <string name="start">Mulai</string>
+    <string name="stop">Hentikan</string>
     <string name="daily_progress">Kemajuan Harian</string>
     <string name="breaks_taken_today">Istirahat diambil hari ini</string>
     <string name="stats">Statistik</string>
@@ -62,4 +63,17 @@
     <string name="current_streak">Rekor saat ini</string>
     <string name="weekly_consistency">Konsistensi mingguan</string>
     <string name="daily_goal">Target harian: 12 istirahat mata</string>
+
+    <!-- Overlay -->
+    <string name="rest_your_eyes">Istirahatkan Matamu</string>
+    <string name="look_away_desc">Lihat objek yang berjarak ± 6 meter (20 kaki)\nselama %1$d detik agar mata kembali rileks.</string>
+    <string name="seconds_remaining">detik tersisa</string>
+    <string name="start_break_timer">Mulai Timer Istirahat</string>
+    <string name="skip">Hiraukan</string>
+    <string name="hint_timer_running">Tombol kembali dikunci • Layar otomatis terbuka saat timer 0</string>
+    <string name="time_for_eye_break">Waktunya Istirahat Mata</string>
+    <string name="ready_to_start">siap dimulai</string>
+    <string name="start_timer_format">Mulai Timer %1$d Detik</string>
+    <string name="hint_waiting_to_start">Tombol kembali dikunci • Tekan Mulai atau Hiraukan</string>
+    <string name="done_exclamation">selesai!</string>
 </resources>

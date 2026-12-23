@@ -3,6 +3,7 @@ package com.example.a20sight_project.overlay
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -10,6 +11,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.LocaleList
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
@@ -24,6 +26,8 @@ import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.core.content.ContextCompat
 import com.example.a20sight_project.R
+import com.example.a20sight_project.data.AppPreferences
+import java.util.Locale
 
 @SuppressLint("ViewConstructor")
 class BreakOverlayView(
@@ -31,6 +35,21 @@ class BreakOverlayView(
     private val onStartBreakClick: () -> Unit,
     private val onSkipBreakClick: () -> Unit
 ) : FrameLayout(context) {
+
+    private val localizedContext: Context by lazy {
+        val prefs = AppPreferences(context)
+        val lang = prefs.loadSettings().language
+        val locale = if (lang == "id" || lang == "in") Locale("in", "ID") else Locale("en", "US")
+        Locale.setDefault(locale)
+        val config = Configuration(context.resources.configuration).apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                setLocales(LocaleList(locale))
+            } else {
+                setLocale(locale)
+            }
+        }
+        context.createConfigurationContext(config)
+    }
 
     private val ringView: CountdownRingView
     private val titleView: TextView
@@ -77,7 +96,7 @@ class BreakOverlayView(
 
         // Heading
         titleView = TextView(context).apply {
-            text = "Rest your eyes"
+            text = localizedContext.getString(R.string.rest_your_eyes)
             setTextColor(Color.parseColor("#EFFAF8"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
@@ -90,7 +109,7 @@ class BreakOverlayView(
 
         // Subtitle instructions
         subtitleView = TextView(context).apply {
-            text = "Look at something 20 feet away\nGaze out a window or across the room to let your focusing muscles fully relax."
+            text = localizedContext.getString(R.string.look_away_desc, 20)
             setTextColor(Color.parseColor("#B5D2CE"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER
@@ -121,7 +140,7 @@ class BreakOverlayView(
             gravity = Gravity.CENTER
         }
         secondsUnitView = TextView(context).apply {
-            text = "seconds remaining"
+            text = localizedContext.getString(R.string.seconds_remaining)
             setTextColor(Color.parseColor("#8AC7C0"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER
@@ -143,7 +162,7 @@ class BreakOverlayView(
 
         // Manual start button (shown only if auto-start is disabled)
         startButton = Button(context).apply {
-            text = "Start Break Timer"
+            text = localizedContext.getString(R.string.start_break_timer)
             isAllCaps = false
             setTextColor(Color.parseColor("#042929"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
@@ -167,7 +186,7 @@ class BreakOverlayView(
 
         // Skip / Dismiss button for flexibility
         skipButton = Button(context).apply {
-            text = "Skip"
+            text = localizedContext.getString(R.string.skip)
             isAllCaps = false
             setTextColor(Color.parseColor("#C7E1DE"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
@@ -191,7 +210,7 @@ class BreakOverlayView(
 
         // Bottom caption explaining lock behavior
         hintTextView = TextView(context).apply {
-            text = "Back button locked • Screen closes automatically when 0"
+            text = localizedContext.getString(R.string.hint_timer_running)
             setTextColor(Color.parseColor("#7E9E9B"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             gravity = Gravity.CENTER
@@ -216,22 +235,23 @@ class BreakOverlayView(
             lastTotalSeconds = safeTotal
         }
 
+        subtitleView.text = localizedContext.getString(R.string.look_away_desc, safeTotal)
         secondsTextView.text = safeRemaining.toString()
 
         val progress = safeRemaining.toFloat() / safeTotal.toFloat()
         ringView.setProgress(progress, animate = !waitingToStart)
 
         if (waitingToStart) {
-            titleView.text = "Time for an Eye Break"
-            secondsUnitView.text = "ready to start"
-            startButton.text = "Start $safeTotal Sec Timer"
+            titleView.text = localizedContext.getString(R.string.time_for_eye_break)
+            secondsUnitView.text = localizedContext.getString(R.string.ready_to_start)
+            startButton.text = localizedContext.getString(R.string.start_timer_format, safeTotal)
             startButton.visibility = View.VISIBLE
-            hintTextView.text = "Back button locked • Press Start or Skip"
+            hintTextView.text = localizedContext.getString(R.string.hint_waiting_to_start)
         } else {
-            titleView.text = "Rest your eyes"
-            secondsUnitView.text = if (safeRemaining == 0) "done!" else "seconds remaining"
+            titleView.text = localizedContext.getString(R.string.rest_your_eyes)
+            secondsUnitView.text = if (safeRemaining == 0) localizedContext.getString(R.string.done_exclamation) else localizedContext.getString(R.string.seconds_remaining)
             startButton.visibility = View.GONE
-            hintTextView.text = "Back button locked • Screen closes automatically at 0"
+            hintTextView.text = localizedContext.getString(R.string.hint_timer_running)
         }
     }
 
@@ -262,96 +282,85 @@ class BreakOverlayView(
 
     override fun onDetachedFromWindow() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val callback = backCallback
-            if (callback != null) {
-                runCatching {
-                    findOnBackInvokedDispatcher()?.unregisterOnBackInvokedCallback(callback)
+            runCatching {
+                backCallback?.let {
+                    findOnBackInvokedDispatcher()?.unregisterOnBackInvokedCallback(it)
                 }
-                backCallback = null
             }
+            backCallback = null
         }
-        ringView.cancelAnimation()
         super.onDetachedFromWindow()
     }
 
-    private fun dp(value: Int): Int =
-        TypedValue.applyDimension(
+    private fun dp(value: Int): Int {
+        return TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
             value.toFloat(),
             resources.displayMetrics
         ).toInt()
-}
-
-private class CountdownRingView(context: Context) : View(context) {
-
-    private val strokePx = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_DIP,
-        12f,
-        resources.displayMetrics
-    )
-
-    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = strokePx
-        color = Color.parseColor("#2656C5B8")
     }
 
-    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = strokePx + 14f
-        strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#2256C5B8")
-    }
+    /**
+     * Minimal custom View drawing a smooth circular progress track and animated indicator.
+     */
+    private class CountdownRingView(context: Context) : View(context) {
 
-    private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = strokePx
-        strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#56C5B8")
-    }
-
-    private val arcRect = RectF()
-    private var displayedProgress: Float = 1f
-    private var animator: ValueAnimator? = null
-
-    fun setProgress(target: Float, animate: Boolean) {
-        val clamped = target.coerceIn(0f, 1f)
-        animator?.cancel()
-        if (!animate) {
-            displayedProgress = clamped
-            invalidate()
-            return
+        private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dpToPx(8f)
+            color = Color.parseColor("#3356C5B8")
+            strokeCap = Paint.Cap.ROUND
         }
-        val start = displayedProgress
-        animator = ValueAnimator.ofFloat(start, clamped).apply {
-            duration = 320L
+
+        private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dpToPx(8f)
+            color = Color.parseColor("#56C5B8")
+            strokeCap = Paint.Cap.ROUND
+        }
+
+        private val oval = RectF()
+        private var currentProgress: Float = 1.0f
+        val animator: ValueAnimator = ValueAnimator.ofFloat(1.0f, 1.0f).apply {
+            duration = 300
             interpolator = DecelerateInterpolator()
             addUpdateListener {
-                displayedProgress = it.animatedValue as Float
+                currentProgress = it.animatedValue as Float
                 invalidate()
             }
-            start()
         }
-    }
 
-    fun cancelAnimation() {
-        animator?.cancel()
-        animator = null
-    }
+        fun setProgress(targetProgress: Float, animate: Boolean) {
+            val safeTarget = targetProgress.coerceIn(0f, 1f)
+            if (!animate) {
+                animator.cancel()
+                currentProgress = safeTarget
+                invalidate()
+                return
+            }
+            if (animator.isRunning) {
+                animator.cancel()
+            }
+            animator.setFloatValues(currentProgress, safeTarget)
+            animator.start()
+        }
 
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw, oldh)
-        val inset = strokePx + 10f
-        arcRect.set(inset, inset, w - inset, h - inset)
-    }
+        override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+            super.onSizeChanged(w, h, oldw, oldh)
+            val stroke = trackPaint.strokeWidth
+            val halfStroke = stroke / 2f
+            oval.set(halfStroke, halfStroke, w - halfStroke, h - halfStroke)
+        }
 
-    override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
-        canvas.drawOval(arcRect, trackPaint)
-        val sweep = 360f * displayedProgress
-        if (sweep > 0.5f) {
-            canvas.drawArc(arcRect, -90f, sweep, false, glowPaint)
-            canvas.drawArc(arcRect, -90f, sweep, false, progressPaint)
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            canvas.drawOval(oval, trackPaint)
+            val sweepAngle = currentProgress * 360f
+            canvas.drawArc(oval, -90f, sweepAngle, false, progressPaint)
+        }
+
+        private fun dpToPx(dp: Float): Float {
+            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, resources.displayMetrics)
         }
     }
 }

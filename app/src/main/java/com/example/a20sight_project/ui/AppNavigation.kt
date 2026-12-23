@@ -77,6 +77,7 @@ fun AppNavigation(
                     }
                 },
                 onResetClick = onResetTimer,
+                onStopClick = onStopService,
                 onSettingsClick = {
                     navController.navigate("settings")
                 },

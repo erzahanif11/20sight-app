@@ -23,6 +23,7 @@ fun DashboardScreen(
     isRunning: Boolean = false,
     onStartPauseClick: () -> Unit = {},
     onResetClick: () -> Unit = {},
+    onStopClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     onStatisticsClick: () -> Unit = {}
 ) {
@@ -87,32 +88,45 @@ fun DashboardScreen(
 
         // Controls
         Row(
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             OutlinedButton(
                 onClick = onResetClick,
-                modifier = Modifier.size(64.dp),
-                shape = CircleShape,
-                contentPadding = PaddingValues(0.dp)
+                modifier = Modifier.height(54.dp),
+                shape = RoundedCornerShape(27.dp)
             ) {
                 Text(stringResource(R.string.reset))
             }
-            
+
             Button(
                 onClick = onStartPauseClick,
                 modifier = Modifier
-                    .height(64.dp)
-                    .width(140.dp),
-                shape = RoundedCornerShape(32.dp),
+                    .height(54.dp)
+                    .width(120.dp),
+                shape = RoundedCornerShape(27.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Text(
                     text = if (isRunning) stringResource(R.string.pause) else stringResource(R.string.start),
-                    fontSize = 18.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onStopClick,
+                modifier = Modifier.height(54.dp),
+                shape = RoundedCornerShape(27.dp),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.stop),
+                    color = MaterialTheme.colorScheme.error
                 )
             }
         }

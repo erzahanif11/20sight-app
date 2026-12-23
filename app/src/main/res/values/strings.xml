@@ -25,6 +25,7 @@
     <string name="reset">Reset</string>
     <string name="pause">Pause</string>
     <string name="start">Start</string>
+    <string name="stop">Stop</string>
     <string name="daily_progress">Daily Progress</string>
     <string name="breaks_taken_today">Breaks taken today</string>
     <string name="stats">Stats</string>
@@ -61,4 +62,17 @@
     <string name="current_streak">Current Streak</string>
     <string name="weekly_consistency">Weekly consistency</string>
     <string name="daily_goal">Daily goal: 12 eye breaks</string>
+
+    <!-- Overlay -->
+    <string name="rest_your_eyes">Rest your eyes</string>
+    <string name="look_away_desc">Look at something 20 feet away\nGaze out a window or across the room to let your focusing muscles fully relax.</string>
+    <string name="seconds_remaining">seconds remaining</string>
+    <string name="start_break_timer">Start Break Timer</string>
+    <string name="skip">Skip</string>
+    <string name="hint_timer_running">Back button locked • Screen closes automatically when 0</string>
+    <string name="time_for_eye_break">Time for an Eye Break</string>
+    <string name="ready_to_start">ready to start</string>
+    <string name="start_timer_format">Start %1$d Sec Timer</string>
+    <string name="hint_waiting_to_start">Back button locked • Press Start or Skip</string>
+    <string name="done_exclamation">done!</string>
 </resources>
