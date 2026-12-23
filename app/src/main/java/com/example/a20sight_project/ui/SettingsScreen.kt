@@ -186,17 +186,11 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         if (hasNotificationPermission) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(16.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.active),
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                )
-                            }
+                            Text(
+                                text = stringResource(R.string.active),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         } else {
                             Button(
                                 onClick = onRequestNotificationPermission,
@@ -219,17 +213,11 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         if (hasOverlayPermission) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(16.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.active),
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                )
-                            }
+                            Text(
+                                text = stringResource(R.string.active),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         } else {
                             Button(
                                 onClick = onRequestOverlayPermission,
