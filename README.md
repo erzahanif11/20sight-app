@@ -1,6 +1,8 @@
-<h1 align="center">
-  <img src="app/src/main/ic_launcher-playstore.png" width="48" height="48" alt="20Sight Logo" align="center" /> 20Sight
-</h1>
+<p align="center">
+  <img src="app/src/main/ic_launcher-playstore.png" width="80" height="80" alt="20Sight Logo" />
+</p>
+
+<h1 align="center">20Sight</h1>
 
 <p align="center">
   <b>Give your eyes room to breathe with the 20-20-20 rule.</b>
