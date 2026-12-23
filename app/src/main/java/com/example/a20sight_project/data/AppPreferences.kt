@@ -2,6 +2,9 @@ package com.example.a20sight_project.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 enum class ThemeMode {
     SYSTEM, LIGHT, DARK
@@ -72,6 +75,54 @@ class AppPreferences(context: Context) {
 
     fun setServiceEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_SERVICE_ENABLED, enabled).apply()
+    }
+
+    // --- Statistics Storage ---
+
+    private fun getCurrentDateString(): String {
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        return formatter.format(Date())
+    }
+
+    fun incrementBreaksToday() {
+        val dateKey = "breaks_${getCurrentDateString()}"
+        val currentCount = prefs.getInt(dateKey, 0)
+        prefs.edit().putInt(dateKey, currentCount + 1).apply()
+    }
+
+    fun getBreaksToday(): Int {
+        val dateKey = "breaks_${getCurrentDateString()}"
+        return prefs.getInt(dateKey, 0)
+    }
+
+    fun getWeeklyStatistics(): List<Int> {
+        val calendar = java.util.Calendar.getInstance()
+        // Format to get the last 7 days including today
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val weeklyData = mutableListOf<Int>()
+        
+        // Go back 6 days and count up to today
+        calendar.add(java.util.Calendar.DAY_OF_YEAR, -6)
+        
+        for (i in 0..6) {
+            val dateKey = "breaks_${formatter.format(calendar.time)}"
+            weeklyData.add(prefs.getInt(dateKey, 0))
+            calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
+        }
+        return weeklyData
+    }
+
+    fun getWeeklyDaysLabels(): List<String> {
+        val calendar = java.util.Calendar.getInstance()
+        val formatter = SimpleDateFormat("EEE", Locale.getDefault())
+        val labels = mutableListOf<String>()
+        
+        calendar.add(java.util.Calendar.DAY_OF_YEAR, -6)
+        for (i in 0..6) {
+            labels.add(formatter.format(calendar.time))
+            calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
+        }
+        return labels
     }
 
     companion object {

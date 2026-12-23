@@ -232,6 +232,7 @@ class ScreenTimeService : Service() {
 
     private fun completeBreak(vibrate: Boolean) {
         completedBreaksToday += 1
+        prefs.incrementBreaksToday()
         if (vibrate && settings.vibrateOnBreakEnd) {
             performShortVibration()
         }

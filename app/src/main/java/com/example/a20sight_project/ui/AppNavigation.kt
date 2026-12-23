@@ -20,7 +20,12 @@ fun AppNavigation(
     onTogglePauseResume: () -> Unit,
     onResetTimer: () -> Unit,
     onTriggerBreakTest: () -> Unit,
-    onUpdateSettings: (TimerSettings) -> Unit
+    onUpdateSettings: (TimerSettings) -> Unit,
+    totalRestTimeMinutes: Int,
+    breaksThisWeek: Int,
+    weeklyData: List<Int>,
+    weeklyLabels: List<String>,
+    dateRangeLabel: String
 ) {
     val navController = rememberNavController()
 
@@ -84,7 +89,12 @@ fun AppNavigation(
 
         composable("statistics") {
             StatisticsScreen(
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
+                totalRestTimeMinutes = totalRestTimeMinutes,
+                breaksThisWeek = breaksThisWeek,
+                weeklyData = weeklyData,
+                weeklyLabels = weeklyLabels,
+                dateRangeLabel = dateRangeLabel
             )
         }
     }

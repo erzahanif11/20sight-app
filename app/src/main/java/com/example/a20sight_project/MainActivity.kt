@@ -51,6 +51,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             val snapshot by TimerStateHolder.state.collectAsState()
             
+            // Recompute stats when UI redraws
+            val weeklyData = androidx.compose.runtime.remember { prefs.getWeeklyStatistics() }
+            val weeklyLabels = androidx.compose.runtime.remember { prefs.getWeeklyDaysLabels() }
+            val breaksThisWeek = androidx.compose.runtime.remember { weeklyData.sum() }
+            val totalRestTimeMinutes = androidx.compose.runtime.remember { (breaksThisWeek * settingsState.breakDurationSeconds) / 60 }
+            val dateRangeLabel = androidx.compose.runtime.remember { 
+                if (weeklyLabels.isNotEmpty()) "${weeklyLabels.first()} - ${weeklyLabels.last()}" else "" 
+            }
+            
             val isDarkTheme = when (settingsState.themeMode) {
                 com.example.a20sight_project.data.ThemeMode.LIGHT -> false
                 com.example.a20sight_project.data.ThemeMode.DARK -> true
@@ -85,7 +94,12 @@ class MainActivity : ComponentActivity() {
                             openOverlayPermissionSettings()
                         }
                     },
-                    onUpdateSettings = ::updateSettings
+                    onUpdateSettings = ::updateSettings,
+                    totalRestTimeMinutes = totalRestTimeMinutes,
+                    breaksThisWeek = breaksThisWeek,
+                    weeklyData = weeklyData,
+                    weeklyLabels = weeklyLabels,
+                    dateRangeLabel = dateRangeLabel
                 )
             }
         }

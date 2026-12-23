@@ -20,7 +20,12 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatisticsScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    totalRestTimeMinutes: Int,
+    breaksThisWeek: Int,
+    weeklyData: List<Int>,
+    weeklyLabels: List<String>,
+    dateRangeLabel: String
 ) {
     Scaffold(
         topBar = {
@@ -56,14 +61,14 @@ fun StatisticsScreen(
                 MetricCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.Schedule,
-                    value = "19m",
+                    value = "${totalRestTimeMinutes}m",
                     label = "Total eye rest time",
                     iconColor = MaterialTheme.colorScheme.primary
                 )
                 MetricCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.CheckCircle,
-                    value = "58",
+                    value = breaksThisWeek.toString(),
                     label = "Breaks this week",
                     iconColor = MaterialTheme.colorScheme.secondary
                 )
@@ -106,13 +111,13 @@ fun StatisticsScreen(
                             )
                         }
                         Text(
-                            text = "Dec 16–22",
+                            text = dateRangeLabel,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
 
-                    // Simulated 7-Day Bar Chart
+                    // 7-Day Bar Chart
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -121,16 +126,17 @@ fun StatisticsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.Bottom
                     ) {
-                        val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-                        val values = listOf(12, 10, 12, 8, 12, 4, 5)
-                        val maxVal = 12f
+                        val maxVal = (weeklyData.maxOrNull()?.toFloat() ?: 12f).coerceAtLeast(12f) // set setidaknya 12 sebagai max agar grafik proporsional dengan goals
 
-                        for (i in days.indices) {
+                        for (i in weeklyLabels.indices) {
+                            val value = weeklyData.getOrElse(i) { 0 }
+                            val label = weeklyLabels[i]
+                            
                             BarChartBar(
-                                label = days[i],
-                                value = values[i],
-                                fraction = values[i] / maxVal,
-                                color = if (values[i] == 12) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+                                label = label,
+                                value = value,
+                                fraction = if (maxVal > 0) value / maxVal else 0f,
+                                color = if (value >= 12) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
                             )
                         }
                     }
