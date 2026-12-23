@@ -430,7 +430,22 @@ class ScreenTimeService : Service() {
         notificationManager.notify(TIMER_NOTIFICATION_ID, buildTimerNotification())
     }
 
+    private fun getLocalizedContext(): Context {
+        val lang = settings.language
+        val locale = if (lang == "id" || lang == "in") java.util.Locale("in", "ID") else java.util.Locale("en", "US")
+        java.util.Locale.setDefault(locale)
+        val config = android.content.res.Configuration(resources.configuration).apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                setLocales(android.os.LocaleList(locale))
+            } else {
+                setLocale(locale)
+            }
+        }
+        return createConfigurationContext(config)
+    }
+
     private fun buildTimerNotification(): Notification {
+        val locCtx = getLocalizedContext()
         val openAppIntent = PendingIntent.getActivity(
             this,
             REQ_OPEN_APP,
@@ -443,17 +458,17 @@ class ScreenTimeService : Service() {
         val timeText = TimerMath.formatMmSs(remainingSeconds)
         val (title, contentText) = when (phase) {
             TimerPhase.WORKING ->
-                "Layar aktif • $timeText" to "Istirahat mata otomatis saat hitungan mencapai 00:00"
+                locCtx.getString(R.string.notif_working_title, timeText) to locCtx.getString(R.string.notif_working_desc)
             TimerPhase.PAUSED_SCREEN_OFF ->
-                "Dijeda • $timeText" to "Layar mati. Reset otomatis setelah ${settings.breakDurationSeconds} dtk."
+                locCtx.getString(R.string.notif_paused_off_title, timeText) to locCtx.getString(R.string.notif_paused_off_desc, settings.breakDurationSeconds)
             TimerPhase.PAUSED_MANUAL ->
-                "Dijeda manual • $timeText" to "Ketuk Lanjut untuk meneruskan hitungan"
+                locCtx.getString(R.string.notif_paused_manual_title, timeText) to locCtx.getString(R.string.notif_paused_manual_desc)
             TimerPhase.BREAK_WAITING ->
-                "Waktunya istirahat mata!" to "Klik Mulai atau Hiraukan pada layar istirahat"
+                locCtx.getString(R.string.notif_break_waiting_title, timeText) to locCtx.getString(R.string.notif_break_waiting_desc)
             TimerPhase.BREAK_RUNNING ->
-                "Istirahat mata • ${remainingSeconds} dtk" to "Lihat objek jauh ± 6 meter hingga selesai"
+                locCtx.getString(R.string.notif_break_running_title, timeText) to locCtx.getString(R.string.notif_break_running_desc)
             TimerPhase.IDLE ->
-                "20Sight siap" to "Memantau waktu layar aktif"
+                locCtx.getString(R.string.notif_idle_title) to locCtx.getString(R.string.notif_idle_desc)
         }
 
         val maxProgress = totalSeconds.coerceAtLeast(1)
@@ -476,53 +491,53 @@ class ScreenTimeService : Service() {
             TimerPhase.BREAK_WAITING -> {
                 builder.addAction(
                     0,
-                    "Mulai",
+                    locCtx.getString(R.string.action_start),
                     servicePendingIntent(REQ_START_BREAK, ACTION_START_BREAK_TIMER)
                 )
                 builder.addAction(
                     0,
-                    "Hiraukan",
+                    locCtx.getString(R.string.skip),
                     servicePendingIntent(REQ_SKIP_BREAK, ACTION_SKIP_BREAK)
                 )
             }
             TimerPhase.BREAK_RUNNING -> {
                 builder.addAction(
                     0,
-                    "Hiraukan",
+                    locCtx.getString(R.string.skip),
                     servicePendingIntent(REQ_SKIP_BREAK, ACTION_SKIP_BREAK)
                 )
             }
             TimerPhase.WORKING -> {
                 builder.addAction(
                     0,
-                    "Jeda",
+                    locCtx.getString(R.string.pause),
                     servicePendingIntent(REQ_PAUSE_RESUME, ACTION_PAUSE_RESUME)
                 )
                 builder.addAction(
                     0,
-                    "Reset",
+                    locCtx.getString(R.string.reset),
                     servicePendingIntent(REQ_RESET, ACTION_RESET)
                 )
                 builder.addAction(
                     0,
-                    "Berhenti",
+                    locCtx.getString(R.string.stop),
                     servicePendingIntent(REQ_STOP, ACTION_STOP)
                 )
             }
             else -> {
                 builder.addAction(
                     0,
-                    "Lanjut",
+                    locCtx.getString(R.string.action_resume),
                     servicePendingIntent(REQ_PAUSE_RESUME, ACTION_PAUSE_RESUME)
                 )
                 builder.addAction(
                     0,
-                    "Reset",
+                    locCtx.getString(R.string.reset),
                     servicePendingIntent(REQ_RESET, ACTION_RESET)
                 )
                 builder.addAction(
                     0,
-                    "Berhenti",
+                    locCtx.getString(R.string.stop),
                     servicePendingIntent(REQ_STOP, ACTION_STOP)
                 )
             }
@@ -532,6 +547,7 @@ class ScreenTimeService : Service() {
     }
 
     private fun postOverlayMissingAlert() {
+        val locCtx = getLocalizedContext()
         val openAppIntent = PendingIntent.getActivity(
             this,
             REQ_OPEN_APP_ALERT,
@@ -540,12 +556,12 @@ class ScreenTimeService : Service() {
         )
         val notification = NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_eye_rest)
-            .setContentTitle("Waktunya istirahat mata!")
-            .setContentText("Aktifkan izin \"Tampil di atas aplikasi lain\" agar layar istirahat bisa muncul otomatis.")
+            .setContentTitle(locCtx.getString(R.string.notif_alert_title))
+            .setContentText(locCtx.getString(R.string.notif_alert_desc))
             .setContentIntent(openAppIntent)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .addAction(0, "Hiraukan", servicePendingIntent(REQ_SKIP_BREAK_ALERT, ACTION_SKIP_BREAK))
+            .addAction(0, locCtx.getString(R.string.skip), servicePendingIntent(REQ_SKIP_BREAK_ALERT, ACTION_SKIP_BREAK))
             .build()
         notificationManager.notify(ALERT_NOTIFICATION_ID, notification)
     }

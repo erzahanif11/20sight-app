@@ -69,6 +69,8 @@ fun AppNavigation(
                 timeLeftString = timeString,
                 progress = progress,
                 isRunning = isRunning,
+                breaksTakenToday = snapshot.completedBreaksToday,
+                dailyGoalBreaks = 12,
                 onStartPauseClick = {
                     if (!snapshot.isServiceRunning) {
                         onStartService()
@@ -78,6 +80,15 @@ fun AppNavigation(
                 },
                 onResetClick = onResetTimer,
                 onStopClick = onStopService,
+                onBreakNowClick = onTriggerBreakTest,
+                onToggleThemeClick = {
+                    val nextTheme = if (settings.themeMode == com.example.a20sight_project.data.ThemeMode.DARK) {
+                        com.example.a20sight_project.data.ThemeMode.LIGHT
+                    } else {
+                        com.example.a20sight_project.data.ThemeMode.DARK
+                    }
+                    onUpdateSettings(settings.copy(themeMode = nextTheme))
+                },
                 onSettingsClick = {
                     navController.navigate("settings")
                 },
@@ -102,6 +113,23 @@ fun AppNavigation(
                     }
                 },
                 onBackClick = { navController.popBackStack() },
+                onBreakNowClick = onTriggerBreakTest,
+                onToggleThemeClick = {
+                    val nextTheme = if (settings.themeMode == com.example.a20sight_project.data.ThemeMode.DARK) {
+                        com.example.a20sight_project.data.ThemeMode.LIGHT
+                    } else {
+                        com.example.a20sight_project.data.ThemeMode.DARK
+                    }
+                    onUpdateSettings(settings.copy(themeMode = nextTheme))
+                },
+                onHomeClick = {
+                    navController.navigate("dashboard") {
+                        popUpTo("dashboard") { inclusive = true }
+                    }
+                },
+                onStatisticsClick = {
+                    navController.navigate("statistics")
+                },
                 onStopService = onStopService,
                 onTriggerBreakTest = onTriggerBreakTest
             )
@@ -109,12 +137,30 @@ fun AppNavigation(
 
         composable("statistics") {
             StatisticsScreen(
-                onBackClick = { navController.popBackStack() },
                 totalRestTimeMinutes = totalRestTimeMinutes,
                 breaksThisWeek = breaksThisWeek,
+                currentStreakDays = 6,
                 weeklyData = weeklyData,
                 weeklyLabels = weeklyLabels,
-                dateRangeLabel = dateRangeLabel
+                dateRangeLabel = dateRangeLabel,
+                onBackClick = { navController.popBackStack() },
+                onBreakNowClick = onTriggerBreakTest,
+                onToggleThemeClick = {
+                    val nextTheme = if (settings.themeMode == com.example.a20sight_project.data.ThemeMode.DARK) {
+                        com.example.a20sight_project.data.ThemeMode.LIGHT
+                    } else {
+                        com.example.a20sight_project.data.ThemeMode.DARK
+                    }
+                    onUpdateSettings(settings.copy(themeMode = nextTheme))
+                },
+                onHomeClick = {
+                    navController.navigate("dashboard") {
+                        popUpTo("dashboard") { inclusive = true }
+                    }
+                },
+                onSettingsClick = {
+                    navController.navigate("settings")
+                }
             )
         }
     }

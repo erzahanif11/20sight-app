@@ -29,6 +29,12 @@
     <string name="daily_progress">Daily Progress</string>
     <string name="breaks_taken_today">Breaks taken today</string>
     <string name="stats">Stats</string>
+    <string name="eye_focus_timer">Eye Focus Timer</string>
+    <string name="break_now">Break now</string>
+    <string name="next_break_in">Next eye break in</string>
+    <string name="twenty_active">20-20-20 Active</string>
+    <string name="eye_health_tip">Eye health tip</string>
+    <string name="eye_health_tip_desc">Screen focus cuts your blink rate in half. Take three slow, full blinks during your next break.</string>
 
     <string name="reminders_and_focus">Reminders &amp; Focus</string>
     <string name="push_notifications">Push Notifications</string>
@@ -75,4 +81,23 @@
     <string name="start_timer_format">Start %1$d Sec Timer</string>
     <string name="hint_waiting_to_start">Back button locked • Press Start or Skip</string>
     <string name="done_exclamation">done!</string>
+
+    <!-- Notifications -->
+    <string name="notif_working_title">Screen active • %1$s</string>
+    <string name="notif_working_desc">Automatic eye break when countdown reaches 00:00</string>
+    <string name="notif_paused_off_title">Paused • %1$s</string>
+    <string name="notif_paused_off_desc">Screen off. Auto reset after %1$d sec.</string>
+    <string name="notif_paused_manual_title">Paused manually • %1$s</string>
+    <string name="notif_paused_manual_desc">Tap Resume to continue countdown</string>
+    <string name="notif_break_waiting_title">Time for an Eye Break! (%1$s)</string>
+    <string name="notif_break_waiting_desc">Press Start to begin eye break</string>
+    <string name="notif_break_running_title">Resting Eyes • %1$s</string>
+    <string name="notif_break_running_desc">Look at something 20 feet away</string>
+    <string name="notif_idle_title">20Sight</string>
+    <string name="notif_idle_desc">Timer inactive</string>
+    <string name="notif_alert_title">Time for an Eye Break!</string>
+    <string name="notif_alert_desc">Enable "Display over other apps" permission so break screen appears automatically.</string>
+    <string name="action_start">Start</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_action_stop">Stop</string>
 </resources>
