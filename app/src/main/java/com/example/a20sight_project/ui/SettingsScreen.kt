@@ -434,44 +434,44 @@ fun SettingsScreen(
                 }
             }
 
-            // Debug Actions Card
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-                shape = RoundedCornerShape(16.dp),
-                border = CardDefaults.outlinedCardBorder()
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.debug_actions),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    Button(
-                        onClick = onTriggerBreakTest,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(stringResource(R.string.test_break_now))
-                    }
-
-                    OutlinedButton(
-                        onClick = onStopService,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error
-                        )
-                    ) {
-                        Text(stringResource(R.string.stop_service))
-                    }
-                }
-            }
+//            // Debug Actions Card
+//            Card(
+//                colors = CardDefaults.cardColors(
+//                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+//                ),
+//                shape = RoundedCornerShape(16.dp),
+//                border = CardDefaults.outlinedCardBorder()
+//            ) {
+//                Column(
+//                    modifier = Modifier.padding(16.dp),
+//                    verticalArrangement = Arrangement.spacedBy(12.dp)
+//                ) {
+//                    Text(
+//                        text = stringResource(R.string.debug_actions),
+//                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+//                        color = MaterialTheme.colorScheme.onSurface
+//                    )
+//
+//                    Button(
+//                        onClick = onTriggerBreakTest,
+//                        modifier = Modifier.fillMaxWidth(),
+//                        shape = RoundedCornerShape(12.dp)
+//                    ) {
+//                        Text(stringResource(R.string.test_break_now))
+//                    }
+//
+//                    OutlinedButton(
+//                        onClick = onStopService,
+//                        modifier = Modifier.fillMaxWidth(),
+//                        shape = RoundedCornerShape(12.dp),
+//                        colors = ButtonDefaults.outlinedButtonColors(
+//                            contentColor = MaterialTheme.colorScheme.error
+//                        )
+//                    ) {
+//                        Text(stringResource(R.string.stop_service))
+//                    }
+//                }
+//            }
         }
     }
 }
