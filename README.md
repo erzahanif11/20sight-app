@@ -1,4 +1,4 @@
-# 👁️ 20Sight - Eye Care & Screen Time Companion
+# 20Sight - Eye Care & Screen Time Companion
 
 <p align="center">
   <b>Give your eyes room to breathe with the 20-20-20 rule.</b>
