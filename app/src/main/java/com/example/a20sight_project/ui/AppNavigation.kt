@@ -32,6 +32,8 @@ fun AppNavigation(
     NavHost(navController = navController, startDestination = "onboarding") {
         composable("onboarding") {
             OnboardingScreen(
+                settings = settings,
+                onUpdateSettings = onUpdateSettings,
                 onGetStartedClick = {
                     navController.navigate("dashboard") {
                         popUpTo("onboarding") { inclusive = true }

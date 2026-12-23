@@ -23,7 +23,7 @@ import com.example.a20sight_project.service.TimerStateHolder
 import com.example.a20sight_project.ui.AppNavigation
 import com.example.a20sight_project.ui.theme._20Sight_ProjectTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : androidx.appcompat.app.AppCompatActivity() {
 
     private lateinit var prefs: AppPreferences
 
