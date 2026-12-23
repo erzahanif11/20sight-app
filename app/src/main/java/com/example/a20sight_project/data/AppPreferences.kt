@@ -8,7 +8,8 @@ data class TimerSettings(
     val breakDurationSeconds: Int = DEFAULT_BREAK_SECONDS,
     val autoStartBreak: Boolean = true,
     val vibrateOnBreakEnd: Boolean = true,
-    val resetOnLongScreenOff: Boolean = true
+    val resetOnLongScreenOff: Boolean = true,
+    val strictMode: Boolean = false
 ) {
     companion object {
         const val DEFAULT_WORK_SECONDS = 20 * 60 // 20 menit

@@ -4,31 +4,87 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.a20sight_project.data.TimerSettings
+import com.example.a20sight_project.service.TimerSnapshot
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    snapshot: TimerSnapshot,
+    settings: TimerSettings,
+    hasOverlayPermission: Boolean,
+    hasNotificationPermission: Boolean,
+    onRequestOverlayPermission: () -> Unit,
+    onRequestNotificationPermission: () -> Unit,
+    onStartService: () -> Unit,
+    onStopService: () -> Unit,
+    onTogglePauseResume: () -> Unit,
+    onResetTimer: () -> Unit,
+    onTriggerBreakTest: () -> Unit,
+    onUpdateSettings: (TimerSettings) -> Unit
+) {
     val navController = rememberNavController()
-
-    // Nanti kita akan mengganti string routing dengan enum atau tipe yang lebih type-safe (seperti di Navigation Compose terbaru)
-    // Untuk saat ini kita gunakan string biasa agar lebih sederhana dipahami.
 
     NavHost(navController = navController, startDestination = "onboarding") {
         composable("onboarding") {
             OnboardingScreen(
                 onGetStartedClick = {
-                    // Berpindah ke dashboard dan menghapus onboarding dari stack (agar jika back tidak balik ke onboarding)
                     navController.navigate("dashboard") {
                         popUpTo("onboarding") { inclusive = true }
                     }
                 }
             )
         }
-        
+
         composable("dashboard") {
+            // Dashboard calculations
+            val progress = if (settings.workDurationSeconds > 0) {
+                snapshot.remainingSeconds.toFloat() / settings.workDurationSeconds.toFloat()
+            } else 1f
+
+            val minutes = snapshot.remainingSeconds / 60
+            val seconds = snapshot.remainingSeconds % 60
+            val timeString = String.format(java.util.Locale.getDefault(), "%02d:%02d", minutes, seconds)
+            
+            val isRunning = snapshot.isServiceRunning && (snapshot.phase == com.example.a20sight_project.service.TimerPhase.WORKING || snapshot.phase == com.example.a20sight_project.service.TimerPhase.BREAK_WAITING || snapshot.phase == com.example.a20sight_project.service.TimerPhase.BREAK_RUNNING)
+
             DashboardScreen(
+                timeLeftString = timeString,
+                progress = progress,
+                isRunning = isRunning,
+                onStartPauseClick = {
+                    if (!snapshot.isServiceRunning) {
+                        onStartService()
+                    } else {
+                        onTogglePauseResume()
+                    }
+                },
+                onResetClick = onResetTimer,
                 onSettingsClick = {
-                    // Sementara belum dibuat file-nya, kita tidak pindah kemana-mana atau Anda bisa panggil navController.navigate("settings")
+                    navController.navigate("settings")
+                },
+                onStatisticsClick = {
+                    navController.navigate("statistics")
                 }
+            )
+        }
+
+        composable("settings") {
+            SettingsScreen(
+                settings = settings,
+                hasOverlayPermission = hasOverlayPermission,
+                hasNotificationPermission = hasNotificationPermission,
+                onRequestOverlayPermission = onRequestOverlayPermission,
+                onRequestNotificationPermission = onRequestNotificationPermission,
+                onUpdateSettings = onUpdateSettings,
+                onBackClick = { navController.popBackStack() },
+                onStopService = onStopService,
+                onTriggerBreakTest = onTriggerBreakTest
+            )
+        }
+
+        composable("statistics") {
+            StatisticsScreen(
+                onBackClick = { navController.popBackStack() }
             )
         }
     }

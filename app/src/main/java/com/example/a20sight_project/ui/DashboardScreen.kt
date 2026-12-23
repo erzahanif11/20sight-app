@@ -21,7 +21,8 @@ fun DashboardScreen(
     isRunning: Boolean = false,
     onStartPauseClick: () -> Unit = {},
     onResetClick: () -> Unit = {},
-    onSettingsClick: () -> Unit = {}
+    onSettingsClick: () -> Unit = {},
+    onStatisticsClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -41,6 +42,9 @@ fun DashboardScreen(
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface
             )
+            TextButton(onClick = onStatisticsClick) {
+                Text("Stats")
+            }
             TextButton(onClick = onSettingsClick) {
                 Text("Settings")
             }

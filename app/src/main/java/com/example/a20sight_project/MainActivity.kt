@@ -20,7 +20,7 @@ import com.example.a20sight_project.data.AppPreferences
 import com.example.a20sight_project.data.TimerSettings
 import com.example.a20sight_project.service.ScreenTimeService
 import com.example.a20sight_project.service.TimerStateHolder
-import com.example.a20sight_project.ui.MainScreen
+import com.example.a20sight_project.ui.AppNavigation
 import com.example.a20sight_project.ui.theme._20Sight_ProjectTheme
 
 class MainActivity : ComponentActivity() {
@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val snapshot by TimerStateHolder.state.collectAsState()
             _20Sight_ProjectTheme {
-                MainScreen(
+                AppNavigation(
                     snapshot = snapshot,
                     settings = settingsState,
                     hasOverlayPermission = hasOverlayPermission,
