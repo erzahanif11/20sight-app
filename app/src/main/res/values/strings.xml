@@ -17,6 +17,8 @@
     <string name="protect_my_eyes">Protect My Eyes</string>
     <string name="preferences_setup">Preferences Setup</string>
     <string name="preferences_setup_desc">Choose your preferred language and theme before starting.</string>
+    <string name="preferences">Preferences</string>
+    <string name="weekly_insights">Weekly Insights</string>
     <string name="next">Next</string>
 
     <string name="dashboard">Dashboard</string>

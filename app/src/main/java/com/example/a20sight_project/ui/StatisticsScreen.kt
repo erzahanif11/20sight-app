@@ -75,7 +75,7 @@ fun StatisticsScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Weekly Insights",
+                            text = stringResource(R.string.weekly_insights),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

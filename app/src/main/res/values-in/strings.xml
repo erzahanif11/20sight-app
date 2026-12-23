@@ -18,6 +18,8 @@
     <string name="protect_my_eyes">Lindungi Mata Saya</string>
     <string name="preferences_setup">Pengaturan Preferensi</string>
     <string name="preferences_setup_desc">Pilih bahasa dan tema favorit Anda sebelum memulai.</string>
+    <string name="preferences">Preferensi</string>
+    <string name="weekly_insights">Laporan Mingguan</string>
     <string name="next">Lanjut</string>
 
     <string name="dashboard">Dasbor</string>
