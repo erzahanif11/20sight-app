@@ -3,6 +3,7 @@
 </p>
 
 <h1 align="center">20Sight</h1>
+<h2 align="center">Eye Care & Screen Time Companion</h2>
 
 <p align="center">
   <b>Give your eyes room to breathe with the 20-20-20 rule.</b>
