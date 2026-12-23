@@ -10,9 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.a20sight_project.R
 
 @Composable
 fun DashboardScreen(
@@ -38,15 +40,15 @@ fun DashboardScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Dashboard",
+                text = stringResource(R.string.dashboard),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface
             )
             TextButton(onClick = onStatisticsClick) {
-                Text("Stats")
+                Text(stringResource(R.string.stats))
             }
             TextButton(onClick = onSettingsClick) {
-                Text("Settings")
+                Text(stringResource(R.string.settings))
             }
         }
 
@@ -74,7 +76,7 @@ fun DashboardScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Time until next break",
+                    text = stringResource(R.string.time_until_break),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -94,7 +96,7 @@ fun DashboardScreen(
                 shape = CircleShape,
                 contentPadding = PaddingValues(0.dp)
             ) {
-                Text("Reset")
+                Text(stringResource(R.string.reset))
             }
             
             Button(
@@ -108,7 +110,7 @@ fun DashboardScreen(
                 )
             ) {
                 Text(
-                    text = if (isRunning) "Pause" else "Start",
+                    text = if (isRunning) stringResource(R.string.pause) else stringResource(R.string.start),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -129,7 +131,7 @@ fun DashboardScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Daily Progress",
+                    text = stringResource(R.string.daily_progress),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -138,7 +140,7 @@ fun DashboardScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Breaks taken today")
+                    Text(text = stringResource(R.string.breaks_taken_today))
                     Text(text = "5 / 12", fontWeight = FontWeight.Bold)
                 }
                 LinearProgressIndicator(

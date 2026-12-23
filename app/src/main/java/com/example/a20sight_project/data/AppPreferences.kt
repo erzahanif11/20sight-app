@@ -17,7 +17,8 @@ data class TimerSettings(
     val vibrateOnBreakEnd: Boolean = true,
     val resetOnLongScreenOff: Boolean = true,
     val strictMode: Boolean = false,
-    val themeMode: ThemeMode = ThemeMode.SYSTEM
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val language: String = "en"
 ) {
     companion object {
         const val DEFAULT_WORK_SECONDS = 20 * 60 // 20 menit
@@ -43,7 +44,8 @@ class AppPreferences(context: Context) {
             vibrateOnBreakEnd = prefs.getBoolean(KEY_VIBRATE_ON_END, true),
             resetOnLongScreenOff = prefs.getBoolean(KEY_RESET_ON_SCREEN_OFF, true),
             strictMode = prefs.getBoolean(KEY_STRICT_MODE, false),
-            themeMode = ThemeMode.valueOf(prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name)
+            themeMode = ThemeMode.valueOf(prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name),
+            language = prefs.getString(KEY_LANGUAGE, "en") ?: "en"
         )
     }
 
@@ -68,6 +70,7 @@ class AppPreferences(context: Context) {
             .putBoolean(KEY_RESET_ON_SCREEN_OFF, settings.resetOnLongScreenOff)
             .putBoolean(KEY_STRICT_MODE, settings.strictMode)
             .putString(KEY_THEME_MODE, settings.themeMode.name)
+            .putString(KEY_LANGUAGE, settings.language)
             .apply()
     }
 
@@ -135,5 +138,6 @@ class AppPreferences(context: Context) {
         private const val KEY_SERVICE_ENABLED = "service_enabled"
         private const val KEY_STRICT_MODE = "strict_mode"
         private const val KEY_THEME_MODE = "theme_mode"
+        private const val KEY_LANGUAGE = "app_language"
     }
 }

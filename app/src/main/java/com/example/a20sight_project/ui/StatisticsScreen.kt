@@ -14,8 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.a20sight_project.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,7 +32,7 @@ fun StatisticsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Statistics & Insights") },
+                title = { Text(stringResource(R.string.statistics_and_insights)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
@@ -62,21 +64,21 @@ fun StatisticsScreen(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.Schedule,
                     value = "${totalRestTimeMinutes}m",
-                    label = "Total eye rest time",
+                    label = stringResource(R.string.total_eye_rest_time),
                     iconColor = MaterialTheme.colorScheme.primary
                 )
                 MetricCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.CheckCircle,
                     value = breaksThisWeek.toString(),
-                    label = "Breaks this week",
+                    label = stringResource(R.string.breaks_this_week),
                     iconColor = MaterialTheme.colorScheme.secondary
                 )
                 MetricCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.LocalFireDepartment,
                     value = "6d",
-                    label = "Current Streak",
+                    label = stringResource(R.string.current_streak),
                     iconColor = MaterialTheme.colorScheme.tertiary
                 )
             }
@@ -100,12 +102,12 @@ fun StatisticsScreen(
                     ) {
                         Column {
                             Text(
-                                text = "Weekly consistency",
+                                text = stringResource(R.string.weekly_consistency),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Daily goal: 12 eye breaks",
+                                text = stringResource(R.string.daily_goal),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

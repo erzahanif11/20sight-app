@@ -8,10 +8,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.a20sight_project.R
 
 @Composable
 fun OnboardingScreen(
@@ -44,7 +46,7 @@ fun OnboardingScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Illustration Placeholder",
+                    text = stringResource(R.string.illustration_placeholder),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -52,7 +54,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "Give your eyes room to breathe",
+                text = stringResource(R.string.onboarding_title),
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 32.sp,
@@ -65,7 +67,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "20Sight gently guides your screen habits with the 20-20-20 rule so tired eyes stay rested all day.",
+                text = stringResource(R.string.onboarding_desc),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -80,20 +82,20 @@ fun OnboardingScreen(
             ) {
                 RuleCard(
                     modifier = Modifier.weight(1f),
-                    title = "20m",
-                    subtitle = "Screen focus",
+                    title = stringResource(R.string.rule_20m),
+                    subtitle = stringResource(R.string.rule_20m_desc),
                     titleColor = MaterialTheme.colorScheme.primary
                 )
                 RuleCard(
                     modifier = Modifier.weight(1f),
-                    title = "20ft",
-                    subtitle = "Look away",
+                    title = stringResource(R.string.rule_20ft),
+                    subtitle = stringResource(R.string.rule_20ft_desc),
                     titleColor = MaterialTheme.colorScheme.secondary
                 )
                 RuleCard(
                     modifier = Modifier.weight(1f),
-                    title = "20s",
-                    subtitle = "Eye rest",
+                    title = stringResource(R.string.rule_20s),
+                    subtitle = stringResource(R.string.rule_20s_desc),
                     titleColor = MaterialTheme.colorScheme.tertiary
                 )
             }
@@ -112,7 +114,7 @@ fun OnboardingScreen(
             )
         ) {
             Text(
-                text = "Protect My Eyes",
+                text = stringResource(R.string.protect_my_eyes),
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp

@@ -1,7 +1,55 @@
 <resources>
     <string name="app_name">20Sight</string>
-    <string name="notification_channel_name">Timer Layar Aktif 20Sight</string>
-    <string name="notification_channel_desc">Menampilkan hitung mundur aturan 20-20-20 secara langsung saat layar menyala.</string>
-    <string name="notification_alert_channel_name">Pengingat Istirahat Mata</string>
-    <string name="notification_alert_channel_desc">Notifikasi darurat jika izin overlay belum diaktifkan saat waktunya istirahat mata.</string>
+    <string name="notification_channel_name">20Sight Screen Timer</string>
+    <string name="notification_channel_desc">Displays the 20-20-20 rule countdown directly while the screen is on.</string>
+    <string name="notification_alert_channel_name">Eye Rest Reminder</string>
+    <string name="notification_alert_channel_desc">Emergency notification if overlay permission is not granted when it is time to rest your eyes.</string>
+
+    <string name="illustration_placeholder">Illustration Placeholder</string>
+    <string name="onboarding_title">Give your eyes room to breathe</string>
+    <string name="onboarding_desc">20Sight gently guides your screen habits with the 20-20-20 rule so tired eyes stay rested all day.</string>
+    <string name="rule_20m">20m</string>
+    <string name="rule_20m_desc">Screen focus</string>
+    <string name="rule_20ft">20ft</string>
+    <string name="rule_20ft_desc">Look away</string>
+    <string name="rule_20s">20s</string>
+    <string name="rule_20s_desc">Eye rest</string>
+    <string name="protect_my_eyes">Protect My Eyes</string>
+
+    <string name="dashboard">Dashboard</string>
+    <string name="settings">Settings</string>
+    <string name="time_until_break">Time until next break</string>
+    <string name="reset">Reset</string>
+    <string name="pause">Pause</string>
+    <string name="start">Start</string>
+    <string name="daily_progress">Daily Progress</string>
+    <string name="breaks_taken_today">Breaks taken today</string>
+    <string name="stats">Stats</string>
+
+    <string name="reminders_and_focus">Reminders &amp; Focus</string>
+    <string name="push_notifications">Push Notifications</string>
+    <string name="screen_overlay">Screen Overlay (Required for Break)</string>
+    <string name="strict_mode">Strict Mode</string>
+    <string name="strict_mode_desc">Makes the break screen harder to bypass.</string>
+    <string name="custom_intervals">Custom Intervals</string>
+    <string name="custom_intervals_desc">Adjust for a 20-20-20 or 30-30 routine.</string>
+    <string name="work_mins">Work (mins)</string>
+    <string name="break_secs">Break (secs)</string>
+    <string name="debug_actions">Debug Actions</string>
+    <string name="test_break_now">Test Break Screen Now</string>
+    <string name="stop_service">Stop Background Service</string>
+    <string name="theme">Theme</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="system">System</string>
+    <string name="language">Language</string>
+    <string name="english">English</string>
+    <string name="indonesian">Indonesian</string>
+
+    <string name="statistics_and_insights">Statistics &amp; Insights</string>
+    <string name="total_eye_rest_time">Total eye rest time</string>
+    <string name="breaks_this_week">Breaks this week</string>
+    <string name="current_streak">Current Streak</string>
+    <string name="weekly_consistency">Weekly consistency</string>
+    <string name="daily_goal">Daily goal: 12 eye breaks</string>
 </resources>

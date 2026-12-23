@@ -12,9 +12,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.a20sight_project.R
 import com.example.a20sight_project.data.ThemeMode
 import com.example.a20sight_project.data.TimerSettings
 
@@ -37,7 +39,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text(stringResource(R.string.settings)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
@@ -69,7 +71,7 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Reminders & Focus",
+                        text = stringResource(R.string.reminders_and_focus),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -80,7 +82,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Push Notifications", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.push_notifications), style = MaterialTheme.typography.bodyLarge)
                         Switch(
                             checked = hasNotificationPermission,
                             onCheckedChange = { if (it) onRequestNotificationPermission() }
@@ -94,7 +96,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Screen Overlay (Required for Break)", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.screen_overlay), style = MaterialTheme.typography.bodyLarge)
                         Switch(
                             checked = hasOverlayPermission,
                             onCheckedChange = { if (it) onRequestOverlayPermission() }
@@ -109,14 +111,14 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("Strict Mode", style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(R.string.strict_mode), style = MaterialTheme.typography.bodyLarge)
                             Switch(
                                 checked = settings.strictMode,
                                 onCheckedChange = { onUpdateSettings(settings.copy(strictMode = it)) }
                             )
                         }
                         Text(
-                            text = "Makes the break screen harder to bypass.",
+                            text = stringResource(R.string.strict_mode_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -133,12 +135,12 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Custom Intervals",
+                        text = stringResource(R.string.custom_intervals),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Adjust for a 20-20-20 or 30-30 routine.",
+                        text = stringResource(R.string.custom_intervals_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -157,7 +159,7 @@ fun SettingsScreen(
                                     onUpdateSettings(settings.copy(workDurationSeconds = mins * 60))
                                 }
                             },
-                            label = { Text("Work (mins)") },
+                            label = { Text(stringResource(R.string.work_mins)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f)
                         )
@@ -170,7 +172,7 @@ fun SettingsScreen(
                                     onUpdateSettings(settings.copy(breakDurationSeconds = secs))
                                 }
                             },
-                            label = { Text("Break (secs)") },
+                            label = { Text(stringResource(R.string.break_secs)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f)
                         )
@@ -188,7 +190,7 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Theme",
+                        text = stringResource(R.string.theme),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -205,9 +207,9 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         val themeOptions = listOf(
-                            ThemeMode.LIGHT to "Light",
-                            ThemeMode.DARK to "Dark",
-                            ThemeMode.SYSTEM to "System"
+                            ThemeMode.LIGHT to stringResource(R.string.light),
+                            ThemeMode.DARK to stringResource(R.string.dark),
+                            ThemeMode.SYSTEM to stringResource(R.string.system)
                         )
                         
                         themeOptions.forEach { (mode, label) ->
@@ -215,6 +217,67 @@ fun SettingsScreen(
                             
                             Button(
                                 onClick = { onUpdateSettings(settings.copy(themeMode = mode)) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(40.dp),
+                                shape = RoundedCornerShape(20.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
+                                contentPadding = PaddingValues(0.dp)
+                            ) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Language Selector Section
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                ),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.language),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                MaterialTheme.colorScheme.surfaceContainerHigh,
+                                shape = RoundedCornerShape(24.dp)
+                            )
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        val langOptions = listOf(
+                            "en" to stringResource(R.string.english),
+                            "id" to stringResource(R.string.indonesian)
+                        )
+
+                        langOptions.forEach { (code, label) ->
+                            val isSelected = settings.language == code
+
+                            Button(
+                                onClick = { 
+                                    onUpdateSettings(settings.copy(language = code))
+                                    androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                                        androidx.core.os.LocaleListCompat.forLanguageTags(code)
+                                    )
+                                },
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(40.dp),
@@ -249,7 +312,7 @@ fun SettingsScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Debug Actions",
+                        text = stringResource(R.string.debug_actions),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onErrorContainer
                     )
@@ -257,13 +320,13 @@ fun SettingsScreen(
                         onClick = onTriggerBreakTest,
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Text("Test Break Screen Now")
+                        Text(stringResource(R.string.test_break_now))
                     }
                     Button(
                         onClick = onStopService,
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Text("Stop Background Service")
+                        Text(stringResource(R.string.stop_service))
                     }
                 }
             }
