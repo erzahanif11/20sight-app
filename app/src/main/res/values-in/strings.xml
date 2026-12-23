@@ -43,7 +43,7 @@
     <string name="strict_mode">Mode Ketat</string>
     <string name="strict_mode_desc">Membuat layar istirahat lebih sulit untuk dilewati.</string>
     <string name="custom_intervals">Interval Kustom</string>
-    <string name="custom_intervals_desc">Sesuaikan untuk rutinitas 20-20-20 atau 30-30.</string>
+    <string name="custom_intervals_desc">Sesuaikan dengan rutinitas Anda.</string>
     <string name="work_mins">Kerja (menit)</string>
     <string name="break_secs">Istirahat (detik)</string>
     <string name="debug_actions">Aksi Debug</string>

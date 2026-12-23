@@ -42,7 +42,7 @@
     <string name="strict_mode">Strict Mode</string>
     <string name="strict_mode_desc">Makes the break screen harder to bypass.</string>
     <string name="custom_intervals">Custom Intervals</string>
-    <string name="custom_intervals_desc">Adjust for a 20-20-20 or 30-30 routine.</string>
+    <string name="custom_intervals_desc">Adjust to fit your routine.</string>
     <string name="work_mins">Work (mins)</string>
     <string name="break_secs">Break (secs)</string>
     <string name="debug_actions">Debug Actions</string>
