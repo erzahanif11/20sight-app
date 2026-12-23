@@ -50,7 +50,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val snapshot by TimerStateHolder.state.collectAsState()
-            _20Sight_ProjectTheme {
+            
+            val isDarkTheme = when (settingsState.themeMode) {
+                com.example.a20sight_project.data.ThemeMode.LIGHT -> false
+                com.example.a20sight_project.data.ThemeMode.DARK -> true
+                com.example.a20sight_project.data.ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+
+            _20Sight_ProjectTheme(darkTheme = isDarkTheme) {
                 AppNavigation(
                     snapshot = snapshot,
                     settings = settingsState,
