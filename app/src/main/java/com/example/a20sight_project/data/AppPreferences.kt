@@ -86,6 +86,12 @@ class AppPreferences(context: Context) {
         prefs.edit().putBoolean(KEY_SERVICE_ENABLED, enabled).apply()
     }
 
+    fun isOnboardingCompleted(): Boolean = prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)
+
+    fun setOnboardingCompleted(completed: Boolean = true) {
+        prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, completed).apply()
+    }
+
     // --- Statistics Storage ---
 
     private fun getCurrentDateString(): String {
@@ -147,5 +153,6 @@ class AppPreferences(context: Context) {
         private const val KEY_LANGUAGE = "app_language"
         private const val KEY_NOTIFICATIONS_ENABLED = "notifications_enabled"
         private const val KEY_OVERLAY_ENABLED = "overlay_enabled"
+        private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
     }
 }

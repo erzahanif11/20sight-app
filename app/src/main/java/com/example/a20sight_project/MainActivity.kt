@@ -113,6 +113,8 @@ class MainActivity : ComponentActivity() {
                         settings = settingsState,
                         hasOverlayPermission = hasOverlayPermission,
                         hasNotificationPermission = hasNotificationPermission,
+                        isOnboardingCompleted = prefs.isOnboardingCompleted(),
+                        onCompleteOnboarding = { prefs.setOnboardingCompleted(true) },
                         onRequestOverlayPermission = ::openOverlayPermissionSettings,
                         onRequestNotificationPermission = ::requestNotificationPermission,
                         onStartService = ::startTrackingService,

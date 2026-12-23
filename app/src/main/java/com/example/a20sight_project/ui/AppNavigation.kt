@@ -13,6 +13,8 @@ fun AppNavigation(
     settings: TimerSettings,
     hasOverlayPermission: Boolean,
     hasNotificationPermission: Boolean,
+    isOnboardingCompleted: Boolean,
+    onCompleteOnboarding: () -> Unit,
     onRequestOverlayPermission: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
     onStartService: () -> Unit,
@@ -29,8 +31,9 @@ fun AppNavigation(
     onLanguageChanged: () -> Unit
 ) {
     val navController = rememberNavController()
+    val startDestination = if (isOnboardingCompleted) "dashboard" else "onboarding"
 
-    NavHost(navController = navController, startDestination = "onboarding") {
+    NavHost(navController = navController, startDestination = startDestination) {
         composable("onboarding") {
             OnboardingScreen(
                 settings = settings,
@@ -46,6 +49,7 @@ fun AppNavigation(
                     }
                 },
                 onGetStartedClick = {
+                    onCompleteOnboarding()
                     navController.navigate("dashboard") {
                         popUpTo("onboarding") { inclusive = true }
                     }
