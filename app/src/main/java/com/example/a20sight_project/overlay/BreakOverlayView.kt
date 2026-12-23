@@ -77,7 +77,7 @@ class BreakOverlayView(
 
         // Heading
         titleView = TextView(context).apply {
-            text = "Istirahatkan Matamu"
+            text = "Rest your eyes"
             setTextColor(Color.parseColor("#EFFAF8"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
@@ -90,7 +90,7 @@ class BreakOverlayView(
 
         // Subtitle instructions
         subtitleView = TextView(context).apply {
-            text = "Lihat objek yang berjarak ± 6 meter (20 kaki)\nselama 20 detik agar mata kembali rileks."
+            text = "Look at something 20 feet away\nGaze out a window or across the room to let your focusing muscles fully relax."
             setTextColor(Color.parseColor("#B5D2CE"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER
@@ -121,7 +121,7 @@ class BreakOverlayView(
             gravity = Gravity.CENTER
         }
         secondsUnitView = TextView(context).apply {
-            text = "detik tersisa"
+            text = "seconds remaining"
             setTextColor(Color.parseColor("#8AC7C0"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER
@@ -143,7 +143,7 @@ class BreakOverlayView(
 
         // Manual start button (shown only if auto-start is disabled)
         startButton = Button(context).apply {
-            text = "Mulai Timer Istirahat"
+            text = "Start Break Timer"
             isAllCaps = false
             setTextColor(Color.parseColor("#042929"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
@@ -167,7 +167,7 @@ class BreakOverlayView(
 
         // Skip / Dismiss button for flexibility
         skipButton = Button(context).apply {
-            text = "Hiraukan & Reset Timer"
+            text = "Skip"
             isAllCaps = false
             setTextColor(Color.parseColor("#C7E1DE"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
@@ -191,7 +191,7 @@ class BreakOverlayView(
 
         // Bottom caption explaining lock behavior
         hintTextView = TextView(context).apply {
-            text = "Tombol kembali dikunci • Layar otomatis terbuka saat timer 0"
+            text = "Back button locked • Screen closes automatically when 0"
             setTextColor(Color.parseColor("#7E9E9B"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             gravity = Gravity.CENTER
@@ -216,24 +216,22 @@ class BreakOverlayView(
             lastTotalSeconds = safeTotal
         }
 
-        subtitleView.text =
-            "Lihat objek yang berjarak ± 6 meter (20 kaki)\nselama $safeTotal detik agar mata kembali rileks."
         secondsTextView.text = safeRemaining.toString()
 
         val progress = safeRemaining.toFloat() / safeTotal.toFloat()
         ringView.setProgress(progress, animate = !waitingToStart)
 
         if (waitingToStart) {
-            titleView.text = "Waktunya Istirahat Mata"
-            secondsUnitView.text = "siap dimulai"
-            startButton.text = "Mulai Timer $safeTotal Detik"
+            titleView.text = "Time for an Eye Break"
+            secondsUnitView.text = "ready to start"
+            startButton.text = "Start $safeTotal Sec Timer"
             startButton.visibility = View.VISIBLE
-            hintTextView.text = "Tombol kembali dikunci • Tekan Mulai atau Hiraukan"
+            hintTextView.text = "Back button locked • Press Start or Skip"
         } else {
-            titleView.text = "Istirahatkan Matamu"
-            secondsUnitView.text = if (safeRemaining == 0) "selesai!" else "detik tersisa"
+            titleView.text = "Rest your eyes"
+            secondsUnitView.text = if (safeRemaining == 0) "done!" else "seconds remaining"
             startButton.visibility = View.GONE
-            hintTextView.text = "Tombol kembali dikunci • Layar terbuka otomatis saat 0"
+            hintTextView.text = "Back button locked • Screen closes automatically at 0"
         }
     }
 
